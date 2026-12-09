@@ -2,7 +2,7 @@
     <b><%= AuthenticatedSystem::Person.human_attribute_name(:fullname).s %></b><br />
 <%= f.text_field :fullname %>
 </p>
-<p><b><%= Affiliations.model_name.human(:count => :many).titleize.s %></b></p>
+<p><b><%= Affiliation.model_name.human(:count => :many).titleize.s %></b></p>
 <% if !@person.user.nil? %>
 <%=  render partial: 'shared/double_select', :locals => { :available_options_title => "#{t(:available, :what => Collection.model_name.human(:count => :many))}:",
      associated_options_title: "#{t('associate.d.record', :what => Collection.model_name.human(:count => :many))}",
