@@ -21,12 +21,12 @@ module AdminHelper
     options[:view_path] ||= object_path(item)
     options[:delete_path] ||= object_path(item)
     items=[]
-    items << edit_item_link(options[:edit_path], options[:edit_name]) unless options[:hide_edit]
+    items << edit_item_link(options[:edit_path], options[:edit_name]) unless options[:hide_edit] || !authorized?(options[:edit_path])
     if !options[:manage_path].blank?
-      items << manage_item_link(options[:manage_path], options[:manage_name]) unless options[:hide_manage]
+      items << manage_item_link(options[:manage_path], options[:manage_name]) unless options[:hide_manage] || !authorized?(options[:manage_path])
     end
-    items << view_item_link(options[:view_path], options[:view_name]) unless options[:hide_view]
-    items << delete_item_link(options[:delete_path], options[:delete_name]) unless options[:hide_delete]
+    items << view_item_link(options[:view_path], options[:view_name]) unless options[:hide_view] || !authorized?(options[:view_path])
+    items << delete_item_link(options[:delete_path], options[:delete_name]) unless options[:hide_delete] || !authorized?(options[:delete_path], action: 'destroy')
     ('<span class="listActions">'+items.join(' | ')+'</span>').html_safe
   end
   

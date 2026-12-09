@@ -18,6 +18,11 @@ module KmapsEngine
       require_dependency 'authenticated_system/user'
       require_dependency 'kmaps_engine/user_extensions'  # needed even under app/models/concerns
       AuthenticatedSystem::User.include KmapsEngine::UserExtensions
+      
+      # Extending / overriding authenticated_system controllers
+      require_dependency 'authenticated_system/people_controller'
+      require_dependency 'kmaps_engine/people_controller_overrides'
+      AuthenticatedSystem::PeopleController.prepend KmapsEngine::PeopleControllerOverrides
     end
   end
 end
