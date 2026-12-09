@@ -5,6 +5,9 @@ class Admin::FeatureNamesController < ApplicationController
   belongs_to :feature
   before_action :collection, :only=>:locate_for_relation
   
+  create.wants.html { redirect_to admin_feature_url(object.feature.fid, section: 'names') }
+  update.wants.html { redirect_to admin_feature_url(object.feature.fid, section: 'names') }
+  
   def locate_for_relation
     @locating_relation=true # flag used in template
     # Remove the Feature that is currently looking for a relation
