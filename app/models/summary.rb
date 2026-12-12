@@ -14,10 +14,10 @@
 class Summary < ActiveRecord::Base
   belongs_to :feature, touch: true
   belongs_to :language
-  belongs_to :author, :class_name => 'AuthenticatedSystem::Person'
-  has_many :imports, :as => 'item', :dependent => :destroy
+  belongs_to :author, class_name: 'AuthenticatedSystem::Person'
+  has_many :imports, as: 'item', dependent: :destroy
   
-  validates :language_id, :uniqueness => {:scope => :feature_id}
+  validates :language_id, uniqueness: { scope: :feature_id }
   validates :plain_content, length: { minimum: 1 }
   validate :plain_content_length
   

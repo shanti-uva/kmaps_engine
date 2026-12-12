@@ -5,6 +5,7 @@
     <th><%= AuthenticatedSystem::User.human_attribute_name(:login).s %></th>
     <th><%= AuthenticatedSystem::Role.model_name.human(count: :many).titleize.s %></th>
     <th><%= Affiliation.model_name.human(count: :many).titleize.s %></th>
+    <th>Authorship count</th>
   </tr>
 <% for person in @people %>
   <tr>
@@ -36,6 +37,7 @@
 <%  else %>
       <td colspan="3"><%= authorized?(new_authenticated_system_person_user_path(person)) ? link_to(ts('new.record', :what => AuthenticatedSystem::User.model_name.human), new_authenticated_system_person_user_path(person)) : "&nbsp;".html_safe %></td>
 <%  end %>
+      <td><%= person.authorship_count %></td>
   </tr>
 <% end %>
 </table>
